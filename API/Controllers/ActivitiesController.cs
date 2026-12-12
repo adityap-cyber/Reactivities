@@ -1,0 +1,23 @@
+﻿using Domain;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Persistence;
+
+namespace API.Controllers
+{
+    public class ActivitiesController(AppDbContext context) : BaseAPIController
+    {
+        [HttpGet]
+        public async Task<ActionResult<List<Activity>>> GetActivities() {
+
+            return await context.Activities.ToListAsync();
+            
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Activity>> GetActivity(String id) {
+            var activity = await context.Activities.FindAsync(id);
+            return activity == null ? NotFound() : activity;
+        }
+    }
+}
